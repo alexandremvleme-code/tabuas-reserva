@@ -573,6 +573,7 @@ const UNITS = {
     addr:'R. José Vilagelin Júnior, 11 — Cambuí, Campinas/SP',
     maps:'https://maps.app.goo.gl/9HfFQDknebEQ1SNd8',
     sched:{1:{o:'18:00',c:'20:30'},2:{o:'17:00',c:'20:30'},3:{o:'17:00',c:'20:30'},4:{o:'17:00',c:'20:30'},5:{o:'17:00',c:'17:30'},6:{o:'14:00',c:'18:00'},0:{o:'14:00',c:'18:30'}},
+    noRes:[5,6], // sexta e sábado: sem reservas
     spots:[]},
   VL:{id:'VL',waPhone:'5519996060885',name:'Valinhos',cap:150,
     addr:'R. Italia, 922 - Jardim Ribeiro, Valinhos/SP',
@@ -788,6 +789,13 @@ function onDate(){
     document.getElementById('resDate').value='';
     ['timeSec','guestSec','avb'].forEach(id=>document.getElementById(id).style.display='none');
     hint.textContent='A unidade '+u.name+' não abre nas '+DAYS[dow]+'s. Por favor, escolha outro dia.';
+    hint.style.display='block'; return;
+  }
+  if((u.noRes||[]).includes(dow)){
+    S.date=null; S.time=null;
+    document.getElementById('resDate').value='';
+    ['timeSec','guestSec','avb'].forEach(id=>document.getElementById(id).style.display='none');
+    hint.textContent='A unidade '+u.name+' não aceita reservas às sextas e sábados. Por favor, escolha outro dia.';
     hint.style.display='block'; return;
   }
   hint.style.display='none';
