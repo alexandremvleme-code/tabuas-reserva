@@ -563,6 +563,7 @@ const UNITS = {
     addr:'Av. Santa Isabel, 57 — Barão Geraldo, Campinas/SP',
     maps:'https://maps.app.goo.gl/KUcQDUbRm1F1vwCt7',
     sched:{2:{o:'17:30',c:'20:30'},3:{o:'17:30',c:'20:30'},4:{o:'17:30',c:'21:30'},5:{o:'17:30',c:'20:30'},6:{o:'12:00',c:'20:30'},0:{o:'16:00',c:'20:30'}},
+    extra:{'2026-12-21':{o:'17:30',c:'20:30'}}, // segunda 21/12 aberta pra reserva, 17h30 a 20h (só essa data)
     spots:[
       {id:'bg1',name:'Frente',sub:'Cadeiras de praia',icon:'🏖',imgK:'bg1',cap:null},
       {id:'bg2',name:'Salão Interno',sub:'Cadeiras normais',icon:'🪑',imgK:'bg2',cap:50},
@@ -782,7 +783,7 @@ function onDate(){
   if(!v)return;
   const dow=new Date(v+'T12:00').getDay();
   const u=UNITS[S.unit];
-  const sch=u.sched[dow];
+  const sch=(u.extra&&u.extra[v])||u.sched[dow];
   const hint=document.getElementById('closedHint');
   if(!sch){
     S.date=null; S.time=null;
